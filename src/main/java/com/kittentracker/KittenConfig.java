@@ -24,6 +24,7 @@
  */
 package com.kittentracker;
 
+import java.awt.Color;
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
@@ -99,4 +100,47 @@ public interface KittenConfig extends Config
         return true;
     }
 
+    @ConfigItem(
+        keyName = "highlightFollower",
+        name = "Highlight follower",
+        description = "Outlines the kitten when it needs attention",
+        position = 7
+    )
+    default boolean highlightFollower()
+    {
+        return true;
+    }
+
+    @ConfigItem(
+        keyName = "highlightFood",
+        name = "Highlight food",
+        description = "Highlights feedable food in the inventory when the kitten is hungry",
+        position = 8
+    )
+    default boolean highlightFood()
+    {
+        return true;
+    }
+
+    @ConfigItem(
+        keyName = "highlightWool",
+        name = "Highlight ball of wool",
+        description = "Highlights a ball of wool in the inventory when the kitten needs attention",
+        position = 9
+    )
+    default boolean highlightWool()
+    {
+        return true;
+    }
+
+    @ConfigItem(
+        keyName = "highlightColor",
+        name = "Highlight color",
+        description = "Colour used for care highlights before the final warning",
+        position = 10
+    )
+    default Color highlightColor()
+    {
+        return Color.ORANGE;
+    }
 }

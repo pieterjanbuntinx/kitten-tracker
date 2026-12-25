@@ -132,6 +132,10 @@ public class KittenPlugin extends Plugin
     private OverlayManager overlayManager;
     @Inject
     private KittenOverlay overlay;
+    @Inject
+    private KittenHighlightOverlay highlightOverlay;
+    @Inject
+    private KittenItemHighlightOverlay itemHighlightOverlay;
 
     @Provides
     KittenConfig provideConfig(ConfigManager configManager)
@@ -152,6 +156,8 @@ public class KittenPlugin extends Plugin
         hungryNotificationSend = false;
 
         overlayManager.add(overlay);
+        overlayManager.add(highlightOverlay);
+        overlayManager.add(itemHighlightOverlay);
         clientThread.invokeLater(this::checkForFollower);
     }
 
@@ -159,6 +165,8 @@ public class KittenPlugin extends Plugin
     protected void shutDown()
     {
         overlayManager.remove(overlay);
+        overlayManager.remove(highlightOverlay);
+        overlayManager.remove(itemHighlightOverlay);
         if (state.hasFollower())
         {
             persistState();
@@ -702,6 +710,16 @@ public class KittenPlugin extends Plugin
     public boolean isOverGrown()
     {
         return state.isOvergrown();
+    }
+
+    public KittenState.CareLevel getHungerCareLevel()
+    {
+        return state.hungerCareLevel(Instant.now());
+    }
+
+    public KittenState.CareLevel getAttentionCareLevel()
+    {
+        return state.attentionCareLevel(Instant.now());
     }
 
     public Long getTimeUntilFullyGrown()

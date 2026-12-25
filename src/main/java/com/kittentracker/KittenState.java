@@ -36,6 +36,13 @@ import java.time.Instant;
  */
 public final class KittenState
 {
+    public enum CareLevel
+    {
+        NONE,
+        WARNING,
+        FINAL
+    }
+
     public static final int GROWTH_TICK_IN_SECONDS = 90;
     public static final int TICKS_TO_ADULTHOOD = 120;
     public static final int TICKS_TO_OVERGROWN = 100;
@@ -410,6 +417,39 @@ public final class KittenState
             ? (ticksRemaining - 1) * GROWTH_TICK_IN_SECONDS
             : ticksRemaining * GROWTH_TICK_IN_SECONDS - secondsInTick;
         return Math.max(0L, secondsLeft) * 1000L;
+    }
+
+    public CareLevel hungerCareLevel(Instant now)
+    {
+        if (!isKitten() || growthTickStartTime == null)
+        {
+            return CareLevel.NONE;
+        }
+        return careLevel(remainingHungryMillis(now),
+            HUNGRY_FIRST_WARNING_TIME_LEFT_IN_SECONDS, HUNGRY_FINAL_WARNING_TIME_LEFT_IN_SECONDS);
+    }
+
+    public CareLevel attentionCareLevel(Instant now)
+    {
+        if (!isKitten() || growthTickStartTime == null)
+        {
+            return CareLevel.NONE;
+        }
+        return careLevel(remainingAttentionMillis(now),
+            ATTENTION_FIRST_WARNING_TIME_LEFT_IN_SECONDS, ATTENTION_FINAL_WARNING_TIME_LEFT_IN_SECONDS);
+    }
+
+    private static CareLevel careLevel(long remainingMillis, int firstWarningSeconds, int finalWarningSeconds)
+    {
+        if (remainingMillis <= finalWarningSeconds * 1000L)
+        {
+            return CareLevel.FINAL;
+        }
+        if (remainingMillis <= firstWarningSeconds * 1000L)
+        {
+            return CareLevel.WARNING;
+        }
+        return CareLevel.NONE;
     }
 
     public static final class Progress

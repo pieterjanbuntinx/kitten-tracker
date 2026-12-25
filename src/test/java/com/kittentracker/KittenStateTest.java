@@ -57,6 +57,8 @@ public class KittenStateTest
         assertEquals(120L * 90 * 1000, state.remainingUntilAdultMillis(T0));
         assertEquals(20L * 90 * 1000, state.remainingHungryMillis(T0));
         assertEquals(24L * 90 * 1000, state.remainingAttentionMillis(T0));
+        assertEquals(KittenState.CareLevel.NONE, state.hungerCareLevel(T0));
+        assertEquals(KittenState.CareLevel.NONE, state.attentionCareLevel(T0));
     }
 
     @Test
@@ -203,6 +205,24 @@ public class KittenStateTest
 
         // Twenty growth ticks after login (1800s) exceed the 22.5-minute multi-stroke window.
         assertEquals(KittenAttentionType.SINGLE_STROKE, restored.getLastAttentionType());
+    }
+
+    @Test
+    public void careLevelsFollowWarningThresholds()
+    {
+        KittenState state = new KittenState();
+        state.startNewKitten(KITTEN_ID, T0);
+
+        // 16 ticks: 4 ticks left = 6 minutes (hunger warning threshold).
+        advanceTicks(state, 16);
+        Instant t = T0.plusSeconds(16 * 90);
+        assertEquals(KittenState.CareLevel.WARNING, state.hungerCareLevel(t));
+        assertEquals(KittenState.CareLevel.NONE, state.attentionCareLevel(t));
+
+        advanceTicks(state, 5); // 21 ticks: attention has 3 ticks = 4.5 minutes left.
+        t = T0.plusSeconds(21 * 90);
+        assertEquals(KittenState.CareLevel.FINAL, state.hungerCareLevel(t));
+        assertEquals(KittenState.CareLevel.FINAL, state.attentionCareLevel(t));
     }
 
     @Test

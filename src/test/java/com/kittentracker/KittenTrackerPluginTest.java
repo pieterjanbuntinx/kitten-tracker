@@ -92,6 +92,14 @@ public class KittenTrackerPluginTest
     @Bind
     private KittenOverlay overlay;
 
+    @Mock
+    @Bind
+    private KittenHighlightOverlay highlightOverlay;
+
+    @Mock
+    @Bind
+    private KittenItemHighlightOverlay itemHighlightOverlay;
+
     @Inject
     private KittenPlugin plugin;
 

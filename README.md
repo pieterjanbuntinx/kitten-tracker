@@ -2,6 +2,8 @@
 
 This plugin allows you to track the age of your pet kitten and shows how long before your kitten will leave you because of a lack of attention or when it is starving. It also shows notifications to remind you to feed your cat or give it attention. Clicking Guess Age updates the growth timer to the correct time if there is any offset.
 
+The plugin also highlights the kitten and the ball of wool when it needs attention, and feedable food in the inventory when it is hungry; the highlights, their colour and the existing warnings are configurable.
+
 The plugin abides by the following kitten mechanics:
 - Kitten grows one growth tick every 90s.
     - Upon reaching 90s, this growth tick does not progress if the player is in an interface (dialog, bank menu, etc.).
