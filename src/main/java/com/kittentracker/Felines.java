@@ -11,84 +11,87 @@
  *    this list of conditions and the following disclaimer in the documentation
  *    and/or other materials provided with the distribution.
  *
- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
- * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
- * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
- * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
- * ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
- * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
- * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
- * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+ * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ * CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 package com.kittentracker;
 
-
-import lombok.extern.slf4j.Slf4j;
-import net.runelite.api.ItemID;
-
 import java.util.HashMap;
 import java.util.Map;
+import net.runelite.api.gameval.ItemID;
 
-@Slf4j
-public enum Felines {
-
+/**
+ * The kitten and cat followers and the inventory sprite that represents each one.
+ */
+public enum Felines
+{
     //white/black
-    KITTEN_5591(5591, ItemID.PET_KITTEN),
-    CAT_1619(1619, ItemID.PET_CAT),
+    KITTEN_5591(5591, ItemID.KITTENOBJECT),
+    CAT_1619(1619, ItemID.GROWNCATOBJECT),
 
     //white
-    KITTEN_5592(5592, ItemID.PET_KITTEN_1556),
-    CAT_1620(1620, ItemID.PET_CAT_1562),
+    KITTEN_5592(5592, ItemID.KITTENOBJECT_LIGHT),
+    CAT_1620(1620, ItemID.GROWNCATOBJECT_LIGHT),
 
     //brown
-    KITTEN_5593(5593, ItemID.PET_KITTEN_1557),
-    CAT_1621(1621, ItemID.PET_CAT_1563),
+    KITTEN_5593(5593, ItemID.KITTENOBJECT_BROWN),
+    CAT_1621(1621, ItemID.GROWNCATOBJECT_BROWN),
 
     //black
-    KITTEN_5594(5594, ItemID.PET_KITTEN_1558),
-    CAT_1622(1622, ItemID.PET_CAT_1564),
+    KITTEN_5594(5594, ItemID.KITTENOBJECT_BLACK),
+    CAT_1622(1622, ItemID.GROWNCATOBJECT_BLACK),
 
     //white/brown
-    KITTEN_5595(5595, ItemID.PET_KITTEN_1559),
-    CAT_1623(1623, ItemID.PET_CAT_1565),
+    KITTEN_5595(5595, ItemID.KITTENOBJECT_BROWNGREY),
+    CAT_1623(1623, ItemID.GROWNCATOBJECT_BROWNGREY),
 
     //white/blue
-    KITTEN_5596(5596, ItemID.PET_KITTEN_1560),
-    CAT_1624(1624, ItemID.PET_CAT_1566),
+    KITTEN_5596(5596, ItemID.KITTENOBJECT_BLUEGREY),
+    CAT_1624(1624, ItemID.GROWNCATOBJECT_BLUEGREY),
 
     //hell
-    HELL_KITTEN(5597, ItemID.HELLKITTEN),
-    HELL_CAT(1625, ItemID.HELL_CAT);
+    HELL_KITTEN(5597, ItemID.KITTENOBJECT_HELL),
+    HELL_CAT(1625, ItemID.GROWNCATOBJECT_HELL);
 
+    private static final Map<Integer, Felines> FELINES = new HashMap<>();
 
-    private static final Map<Integer, Felines> felines = new HashMap<>();
-    private final int id;
-    private final int itemSpriteId;
-
-
-    static {
-        for (Felines cat : values()) {
-            felines.put(cat.getId(), cat);
+    static
+    {
+        for (Felines cat : values())
+        {
+            FELINES.put(cat.id, cat);
         }
     }
 
-    Felines(int id, int ItemSpriteId) {
-        this.id = id;
-        this.itemSpriteId = ItemSpriteId;
+    private final int id;
+    private final int itemSpriteId;
 
+    Felines(int id, int itemSpriteId)
+    {
+        this.id = id;
+        this.itemSpriteId = itemSpriteId;
     }
 
-    public int getItemSpriteId() {
+    public int getItemSpriteId()
+    {
         return itemSpriteId;
     }
 
-    public int getId() {
+    public int getId()
+    {
         return id;
     }
 
-    public static Felines find(int id) {
-        return felines.get(id);
+    public static Felines find(int id)
+    {
+        return FELINES.get(id);
     }
 }
